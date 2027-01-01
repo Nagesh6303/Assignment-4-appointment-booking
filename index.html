@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Service Appointment Booking</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                Service Appointment Booking
+            </a>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+
+        <!-- Page Heading -->
+        <div class="text-center mb-4">
+            <h1>Book Your Service</h1>
+            <p class="text-muted">
+                Choose your service and book an appointment easily.
+            </p>
+        </div>
+
+        <!-- Available Services -->
+        <section class="mb-5">
+            <h2 class="mb-4">Available Services</h2>
+
+            <div class="row g-4" id="servicesContainer">
+                <!-- Service cards generated using TypeScript -->
+            </div>
+        </section>
+
+        <!-- Booking Form -->
+        <section class="card shadow-sm mb-5">
+
+            <div class="card-header bg-primary text-white">
+                <h2 class="h5 mb-0">Appointment Booking Form</h2>
+            </div>
+
+            <div class="card-body">
+
+                <form id="bookingForm">
+
+                    <div class="row">
+
+                        <!-- Customer Name -->
+                        <div class="col-md-6 mb-3">
+                            <label for="customerName" class="form-label">
+                                Customer Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                class="form-control"
+                                placeholder="Enter your name"
+                                required>
+                        </div>
+
+                        <!-- Customer Email -->
+                        <div class="col-md-6 mb-3">
+                            <label for="customerEmail" class="form-label">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="customerEmail"
+                                class="form-control"
+                                placeholder="Enter your email"
+                                required>
+                        </div>
+
+                        <!-- Service Selection -->
+                        <div class="col-md-4 mb-3">
+                            <label for="serviceSelect" class="form-label">
+                                Select Service
+                            </label>
+
+                            <select
+                                id="serviceSelect"
+                                class="form-select"
+                                required>
+
+                                <option value="">Choose Service</option>
+
+                            </select>
+                        </div>
+
+                        <!-- Appointment Date -->
+                        <div class="col-md-4 mb-3">
+                            <label for="bookingDate" class="form-label">
+                                Appointment Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="bookingDate"
+                                class="form-control"
+                                required>
+                        </div>
+
+                        <!-- Available Time Slot -->
+                        <div class="col-md-4 mb-3">
+                            <label for="timeSlot" class="form-label">
+                                Available Time Slot
+                            </label>
+
+                            <select
+                                id="timeSlot"
+                                class="form-select"
+                                required>
+
+                                <option value="">Choose Time</option>
+
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- Validation Error -->
+                    <div
+                        id="errorMessage"
+                        class="alert alert-danger d-none"
+                        role="alert">
+                    </div>
+
+                    <!-- Review Booking -->
+                    <button type="submit" class="btn btn-success">
+                        Review Booking
+                    </button>
+
+                </form>
+
+            </div>
+        </section>
+
+        <!-- Booking Summary -->
+        <section
+            id="bookingSummary"
+            class="card shadow-sm mb-5 d-none">
+
+            <div class="card-header bg-success text-white">
+                <h2 class="h5 mb-0">Booking Summary</h2>
+            </div>
+
+            <div class="card-body">
+
+                <div id="summaryDetails"></div>
+
+                <button
+                    id="confirmBookingBtn"
+                    type="button"
+                    class="btn btn-success">
+                    Confirm Booking
+                </button>
+
+            </div>
+        </section>
+
+        <!-- Staff Dashboard -->
+        <section class="card shadow-sm">
+
+            <div class="card-header bg-dark text-white">
+                <h2 class="h5 mb-0">Staff Booking Dashboard</h2>
+            </div>
+
+            <div class="card-body">
+
+                <!-- Search and Filters -->
+                <div class="row mb-4">
+
+                    <!-- Search -->
+                    <div class="col-md-4 mb-3">
+                        <label for="searchBooking" class="form-label">
+                            Search Customer
+                        </label>
+
+                        <input
+                            type="search"
+                            id="searchBooking"
+                            class="form-control"
+                            placeholder="Search name or email">
+                    </div>
+
+                    <!-- Status Filter -->
+                    <div class="col-md-4 mb-3">
+                        <label for="statusFilter" class="form-label">
+                            Filter Status
+                        </label>
+
+                        <select
+                            id="statusFilter"
+                            class="form-select">
+
+                            <option value="All">All</option>
+                            <option value="Requested">Requested</option>
+                            <option value="Confirmed">Confirmed</option>
+                            <option value="Cancelled">Cancelled</option>
+
+                        </select>
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div class="col-md-4 mb-3">
+                        <label for="dateFilter" class="form-label">
+                            Filter Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="dateFilter"
+                            class="form-control">
+                    </div>
+
+                </div>
+
+                <!-- Booking Table -->
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-striped">
+
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Service</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookingTableBody">
+                            <!-- Bookings generated using TypeScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <!-- Empty Booking Message -->
+                <p
+                    id="emptyBookingsMessage"
+                    class="text-muted d-none">
+                    No bookings found.
+                </p>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3">
+        <p class="mb-0">
+            Service Appointment Booking System
+        </p>
+    </footer>
+
+    <!-- Bundled TypeScript -->
+    <script src="./dist/bundle.js"></script>
+
+</body>
+</html>
